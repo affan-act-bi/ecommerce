@@ -1,0 +1,448 @@
+{
+  "auth": {
+    "register": {
+      "method": "POST",
+      "url": "http://localhost:3000/api/auth/register",
+      "body": {
+        "email": "test@example.com",
+        "password": "password123",
+        "first_name": "Test",
+        "last_name": "User",
+        "phone": "+1234567890"
+      }
+    },
+    "login": {
+      "method": "POST",
+      "url": "http://localhost:3000/api/auth/login",
+      "body": {
+        "email": "admin@ecommerce.com",
+        "password": "admin123"
+      }
+    },
+    "getMe": {
+      "method": "GET",
+      "url": "http://localhost:3000/api/auth/me",
+      "headers": {
+        "Authorization": "Bearer YOUR_TOKEN_HERE"
+      }
+    }
+  },
+  "products": {
+    "getAll": {
+      "method": "GET",
+      "url": "http://localhost:3000/api/products"
+    },
+    "getAllWithFilters": {
+      "method": "GET",
+      "url": "http://localhost:3000/api/products?page=1&limit=10&search=laptop&minPrice=1000&maxPrice=3000&sort=price&order=ASC"
+    },
+    "getOne": {
+      "method": "GET",
+      "url": "http://localhost:3000/api/products/:id"
+    },
+    "create": {
+      "method": "POST",
+      "url": "http://localhost:3000/api/products",
+      "headers": {
+        "Authorization": "Bearer YOUR_TOKEN_HERE"
+      },
+      "body": {
+        "name": "New Product",
+        "slug": "new-product",
+        "sku": "NP-001",
+        "description": "Product description",
+        "price": 999.99,
+        "stock_quantity": 50,
+        "category_id": "CATEGORY_UUID",
+        "brand": "Brand Name"
+      }
+    },
+    "update": {
+      "method": "PUT",
+      "url": "http://localhost:3000/api/products/:id",
+      "headers": {
+        "Authorization": "Bearer YOUR_TOKEN_HERE"
+      },
+      "body": {
+        "name": "Updated Product Name",
+        "price": 899.99,
+        "stock_quantity": 75
+      }
+    },
+    "delete": {
+      "method": "DELETE",
+      "url": "http://localhost:3000/api/products/:id",
+      "headers": {
+        "Authorization": "Bearer YOUR_TOKEN_HERE"
+      }
+    },
+    "uploadImages": {
+      "method": "POST",
+      "url": "http://localhost:3000/api/products/:id/images",
+      "headers": {
+        "Authorization": "Bearer YOUR_TOKEN_HERE",
+        "Content-Type": "multipart/form-data"
+      },
+      "body": "FormData with 'images' field containing files"
+    },
+    "uploadVideo": {
+      "method": "POST",
+      "url": "http://localhost:3000/api/products/:id/videos",
+      "headers": {
+        "Authorization": "Bearer YOUR_TOKEN_HERE",
+        "Content-Type": "multipart/form-data"
+      },
+      "body": "FormData with 'video' field containing file"
+    }
+  },
+  "categories": {
+    "getAll": {
+      "method": "GET",
+      "url": "http://localhost:3000/api/categories"
+    },
+    "getTree": {
+      "method": "GET",
+      "url": "http://localhost:3000/api/categories/tree"
+    },
+    "getOne": {
+      "method": "GET",
+      "url": "http://localhost:3000/api/categories/:id"
+    },
+    "getCategoryProducts": {
+      "method": "GET",
+      "url": "http://localhost:3000/api/categories/:id/products"
+    },
+    "create": {
+      "method": "POST",
+      "url": "http://localhost:3000/api/categories",
+      "headers": {
+        "Authorization": "Bearer ADMIN_TOKEN_HERE"
+      },
+      "body": {
+        "name": "New Category",
+        "slug": "new-category",
+        "description": "Category description",
+        "parent_id": null,
+        "display_order": 1
+      }
+    },
+    "update": {
+      "method": "PUT",
+      "url": "http://localhost:3000/api/categories/:id",
+      "headers": {
+        "Authorization": "Bearer ADMIN_TOKEN_HERE"
+      },
+      "body": {
+        "name": "Updated Category",
+        "description": "Updated description"
+      }
+    },
+    "delete": {
+      "method": "DELETE",
+      "url": "http://localhost:3000/api/categories/:id",
+      "headers": {
+        "Authorization": "Bearer ADMIN_TOKEN_HERE"
+      }
+    }
+  },
+  "cart": {
+    "getCart": {
+      "method": "GET",
+      "url": "http://localhost:3000/api/cart",
+      "headers": {
+        "Authorization": "Bearer YOUR_TOKEN_HERE"
+      }
+    },
+    "addItem": {
+      "method": "POST",
+      "url": "http://localhost:3000/api/cart/items",
+      "headers": {
+        "Authorization": "Bearer YOUR_TOKEN_HERE"
+      },
+      "body": {
+        "product_id": "PRODUCT_UUID",
+        "quantity": 1
+      }
+    },
+    "updateItem": {
+      "method": "PUT",
+      "url": "http://localhost:3000/api/cart/items/:id",
+      "headers": {
+        "Authorization": "Bearer YOUR_TOKEN_HERE"
+      },
+      "body": {
+        "quantity": 2
+      }
+    },
+    "removeItem": {
+      "method": "DELETE",
+      "url": "http://localhost:3000/api/cart/items/:id",
+      "headers": {
+        "Authorization": "Bearer YOUR_TOKEN_HERE"
+      }
+    },
+    "clearCart": {
+      "method": "DELETE",
+      "url": "http://localhost:3000/api/cart",
+      "headers": {
+        "Authorization": "Bearer YOUR_TOKEN_HERE"
+      }
+    }
+  },
+  "orders": {
+    "createOrder": {
+      "method": "POST",
+      "url": "http://localhost:3000/api/orders",
+      "headers": {
+        "Authorization": "Bearer YOUR_TOKEN_HERE"
+      },
+      "body": {
+        "shipping_address": {
+          "street": "123 Main St",
+          "city": "New York",
+          "state": "NY",
+          "postal_code": "10001",
+          "country": "USA"
+        },
+        "billing_address": {
+          "street": "123 Main St",
+          "city": "New York",
+          "state": "NY",
+          "postal_code": "10001",
+          "country": "USA"
+        },
+        "payment_method": "credit_card",
+        "shipping_method": "standard"
+      }
+    },
+    "getMyOrders": {
+      "method": "GET",
+      "url": "http://localhost:3000/api/orders",
+      "headers": {
+        "Authorization": "Bearer YOUR_TOKEN_HERE"
+      }
+    },
+    "getOrder": {
+      "method": "GET",
+      "url": "http://localhost:3000/api/orders/:id",
+      "headers": {
+        "Authorization": "Bearer YOUR_TOKEN_HERE"
+      }
+    },
+    "cancelOrder": {
+      "method": "PUT",
+      "url": "http://localhost:3000/api/orders/:id/cancel",
+      "headers": {
+        "Authorization": "Bearer YOUR_TOKEN_HERE"
+      }
+    },
+    "getAllOrders": {
+      "method": "GET",
+      "url": "http://localhost:3000/api/orders/admin/all",
+      "headers": {
+        "Authorization": "Bearer ADMIN_TOKEN_HERE"
+      }
+    },
+    "updateOrderStatus": {
+      "method": "PUT",
+      "url": "http://localhost:3000/api/orders/admin/:id/status",
+      "headers": {
+        "Authorization": "Bearer ADMIN_TOKEN_HERE"
+      },
+      "body": {
+        "status": "shipped",
+        "tracking_number": "TRK123456789",
+        "notes": "Package shipped via FedEx"
+      }
+    },
+    "updatePaymentStatus": {
+      "method": "PUT",
+      "url": "http://localhost:3000/api/orders/admin/:id/payment",
+      "headers": {
+        "Authorization": "Bearer ADMIN_TOKEN_HERE"
+      },
+      "body": {
+        "payment_status": "paid",
+        "payment_id": "PAY123456789"
+      }
+    },
+    "getAnalytics": {
+      "method": "GET",
+      "url": "http://localhost:3000/api/orders/admin/analytics",
+      "headers": {
+        "Authorization": "Bearer ADMIN_TOKEN_HERE"
+      }
+    }
+  },
+  "reviews": {
+    "getProductReviews": {
+      "method": "GET",
+      "url": "http://localhost:3000/api/reviews/product/:productId"
+    },
+    "createReview": {
+      "method": "POST",
+      "url": "http://localhost:3000/api/reviews",
+      "headers": {
+        "Authorization": "Bearer YOUR_TOKEN_HERE"
+      },
+      "body": {
+        "product_id": "PRODUCT_UUID",
+        "rating": 5,
+        "title": "Great product!",
+        "comment": "I really love this product. Highly recommended!"
+      }
+    },
+    "updateReview": {
+      "method": "PUT",
+      "url": "http://localhost:3000/api/reviews/:id",
+      "headers": {
+        "Authorization": "Bearer YOUR_TOKEN_HERE"
+      },
+      "body": {
+        "rating": 4,
+        "title": "Updated review",
+        "comment": "Updated my review after using it more"
+      }
+    },
+    "deleteReview": {
+      "method": "DELETE",
+      "url": "http://localhost:3000/api/reviews/:id",
+      "headers": {
+        "Authorization": "Bearer YOUR_TOKEN_HERE"
+      }
+    },
+    "getMyReviews": {
+      "method": "GET",
+      "url": "http://localhost:3000/api/reviews/my-reviews",
+      "headers": {
+        "Authorization": "Bearer YOUR_TOKEN_HERE"
+      }
+    },
+    "getAllReviews": {
+      "method": "GET",
+      "url": "http://localhost:3000/api/reviews/admin/all",
+      "headers": {
+        "Authorization": "Bearer ADMIN_TOKEN_HERE"
+      }
+    },
+    "approveReview": {
+      "method": "PUT",
+      "url": "http://localhost:3000/api/reviews/admin/:id/approval",
+      "headers": {
+        "Authorization": "Bearer ADMIN_TOKEN_HERE"
+      },
+      "body": {
+        "is_approved": true,
+        "admin_notes": "Review approved"
+      }
+    },
+    "deleteReviewAdmin": {
+      "method": "DELETE",
+      "url": "http://localhost:3000/api/reviews/admin/:id",
+      "headers": {
+        "Authorization": "Bearer ADMIN_TOKEN_HERE"
+      }
+    },
+    "getAnalytics": {
+      "method": "GET",
+      "url": "http://localhost:3000/api/reviews/admin/analytics",
+      "headers": {
+        "Authorization": "Bearer ADMIN_TOKEN_HERE"
+      }
+    }
+  },
+  "users": {
+    "getProfile": {
+      "method": "GET",
+      "url": "http://localhost:3000/api/users/profile",
+      "headers": {
+        "Authorization": "Bearer YOUR_TOKEN_HERE"
+      }
+    },
+    "updateProfile": {
+      "method": "PUT",
+      "url": "http://localhost:3000/api/users/profile",
+      "headers": {
+        "Authorization": "Bearer YOUR_TOKEN_HERE"
+      },
+      "body": {
+        "first_name": "John",
+        "last_name": "Doe",
+        "phone": "+1234567890",
+        "address": "123 Main St",
+        "city": "New York",
+        "state": "NY",
+        "postal_code": "10001",
+        "country": "USA"
+      }
+    },
+    "changePassword": {
+      "method": "PUT",
+      "url": "http://localhost:3000/api/users/change-password",
+      "headers": {
+        "Authorization": "Bearer YOUR_TOKEN_HERE"
+      },
+      "body": {
+        "current_password": "oldpassword123",
+        "new_password": "newpassword123"
+      }
+    },
+    "deleteProfile": {
+      "method": "DELETE",
+      "url": "http://localhost:3000/api/users/profile",
+      "headers": {
+        "Authorization": "Bearer YOUR_TOKEN_HERE"
+      }
+    },
+    "getAllUsers": {
+      "method": "GET",
+      "url": "http://localhost:3000/api/users",
+      "headers": {
+        "Authorization": "Bearer ADMIN_TOKEN_HERE"
+      }
+    },
+    "getUser": {
+      "method": "GET",
+      "url": "http://localhost:3000/api/users/:id",
+      "headers": {
+        "Authorization": "Bearer ADMIN_TOKEN_HERE"
+      }
+    },
+    "updateUser": {
+      "method": "PUT",
+      "url": "http://localhost:3000/api/users/:id",
+      "headers": {
+        "Authorization": "Bearer ADMIN_TOKEN_HERE"
+      },
+      "body": {
+        "first_name": "Updated Name",
+        "role": "seller",
+        "is_active": true
+      }
+    },
+    "deleteUser": {
+      "method": "DELETE",
+      "url": "http://localhost:3000/api/users/:id",
+      "headers": {
+        "Authorization": "Bearer ADMIN_TOKEN_HERE"
+      }
+    },
+    "updateUserStatus": {
+      "method": "PUT",
+      "url": "http://localhost:3000/api/users/:id/status",
+      "headers": {
+        "Authorization": "Bearer ADMIN_TOKEN_HERE"
+      },
+      "body": {
+        "is_active": false
+      }
+    },
+    "getUserAnalytics": {
+      "method": "GET",
+      "url": "http://localhost:3000/api/users/analytics",
+      "headers": {
+        "Authorization": "Bearer ADMIN_TOKEN_HERE"
+      }
+    }
+  }
+}
