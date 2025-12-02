@@ -1,0 +1,120 @@
+/* 
+label: Corporate
+value: corporate 
+*/
+
+:root[data-theme-preset="corporate"] {
+  --radius: 1rem; /* More rounded for cards, inputs, etc. */
+  --card: #ffffff; /* White */
+  --card-foreground: #0b0b0b; /* Black */
+  --popover: #ffffff; /* White */
+  --popover-foreground: #0b0b0b; /* Black */
+  --primary: #6eb6eb; /* Seagull - Primary cyan-blue */
+  --primary-foreground: #0b0b0b; /* Black text on cyan buttons */
+  --secondary: #f0f7fd; /* Seagull Lightest - Very light cyan background */
+  --secondary-foreground: #0b0b0b; /* Black */
+  --muted: #f0f7fd; /* Seagull Lightest - Very light cyan background */
+  --muted-foreground: #858585; /* Neutral gray */
+  --accent: #6eb6eb; /* Seagull - Primary cyan-blue */
+  --accent-foreground: #0b0b0b; /* Black text on cyan */
+  --destructive: oklch(0.4902 0.1804 27.325); /* #B42318 - error-red */
+  --destructive-foreground: oklch(1 0 0); /* #FFFFFF */
+  --border: oklch(0.8549 0 0); /* #DADADA - neutral-lighter */
+  --input: oklch(0.949 0 0); /* #F2F2F2 - neutral-lightest */
+  --ring: oklch(0.7294 0.0588 210.5); /* #6EB6EB - seagull */
+  --chart-1: oklch(0.7294 0.0588 210.5); /* #6EB6EB - seagull cyan */
+  --chart-2: oklch(0.6196 0.0784 210.5); /* #3898ec - bright blue */
+  --chart-3: oklch(0.6588 0.098 210.5); /* #2496ff - accent blue */
+  --chart-4: oklch(0.3294 0.098 140); /* #027A48 - success-green */
+  --chart-5: oklch(0.4902 0.1804 27.325); /* #B42318 - error-red */
+  --sidebar: #f0f7fd; /* Seagull Lightest - Very light cyan background */
+  --sidebar-foreground: #0b0b0b; /* Black */
+  --sidebar-primary: #6eb6eb; /* Seagull - Primary cyan-blue */
+  --sidebar-primary-foreground: #ffffff; /* White */
+  --sidebar-accent: #f0f7fd; /* Seagull Lightest - Very light cyan background */
+  --sidebar-accent-foreground: oklch(0.0431 0 0); /* #0B0B0B */
+  --sidebar-border: oklch(0.8745 0.0039 210.5); /* #DFE2E4 - iron */
+  --sidebar-ring: oklch(0.7294 0.0588 210.5); /* #6EB6EB - seagull */
+  --background: #ffffff; /* White */
+  --foreground: #0b0b0b; /* Black */
+  --shadow-2xs: 0px 1px 2px hsl(0 0% 0% / 0.04);
+  --shadow-xs: 0px 1px 3px hsl(0 0% 0% / 0.06);
+  --shadow-sm: 0px 2px 4px hsl(0 0% 0% / 0.06);
+  --shadow: 0px 4px 6px hsl(0 0% 0% / 0.08);
+  --shadow-md: 0px 6px 8px hsl(0 0% 0% / 0.1);
+  --shadow-lg: 0px 8px 12px hsl(0 0% 0% / 0.12);
+  --shadow-xl: 0px 12px 16px hsl(0 0% 0% / 0.14);
+  --shadow-2xl: 0px 16px 24px hsl(0 0% 0% / 0.16);
+}
+
+/* Corporate theme - Webflow typography */
+:root[data-theme-preset="corporate"] {
+  font-family: var(--font-albert-sans), sans-serif;
+}
+
+:root[data-theme-preset="corporate"] h1,
+:root[data-theme-preset="corporate"] h2,
+:root[data-theme-preset="corporate"] h3,
+:root[data-theme-preset="corporate"] h4,
+:root[data-theme-preset="corporate"] h5,
+:root[data-theme-preset="corporate"] h6,
+:root[data-theme-preset="corporate"] .heading {
+  font-family: var(--font-inter-tight), sans-serif;
+}
+
+/* Corporate theme - Webflow style rounded buttons only */
+:root[data-theme-preset="corporate"] .btn,
+:root[data-theme-preset="corporate"] button,
+:root[data-theme-preset="corporate"] [role="button"] {
+  border-radius: 100px !important;
+}
+
+/* Ensure primary buttons have black text */
+:root[data-theme-preset="corporate"] button[data-variant="default"],
+:root[data-theme-preset="corporate"] .btn-primary {
+  background-color: #6eb6eb !important;
+  color: #0b0b0b !important;
+}
+
+.dark:root[data-theme-preset="corporate"] {
+  --background: #0b0b0b; /* Black */
+  --foreground: #ffffff; /* White */
+  --card: #232323; /* Dark gray */
+  --card-foreground: #ffffff; /* White */
+  --popover: #232323; /* Dark gray */
+  --popover-foreground: #ffffff; /* White */
+  --primary: #6eb6eb; /* Seagull - Primary cyan-blue */
+  --primary-foreground: #0b0b0b; /* Black */
+  --secondary: oklch(0.1294 0.0196 210.5); /* #213646 - seagull-darkest */
+  --secondary-foreground: oklch(1 0 0); /* #FFFFFF */
+  --muted: oklch(0.1725 0.0392 210.5); /* #2C485E - seagull-darker */
+  --muted-foreground: oklch(0.7098 0 0); /* #B5B5B5 - neutral-light */
+  --accent: #6eb6eb; /* Seagull - Primary cyan-blue */
+  --accent-foreground: #0b0b0b; /* Black text on cyan */
+  --destructive: oklch(0.6902 0.1404 27.325); /* Lighter red for dark mode */
+  --destructive-foreground: oklch(0.0431 0 0); /* #0B0B0B */
+  --border: oklch(0.3294 0 0); /* #545454 - neutral-dark */
+  --input: oklch(0.1412 0 0); /* #232323 - neutral-darker */
+  --ring: oklch(0.7294 0.0588 210.5); /* #6EB6EB - seagull */
+  --chart-1: oklch(0.7294 0.0588 210.5); /* #6EB6EB - seagull cyan */
+  --chart-2: oklch(0.8196 0.0784 210.5); /* #8ac2ff - light blue */
+  --chart-3: oklch(0.6588 0.098 210.5); /* #2496ff - accent blue */
+  --chart-4: oklch(0.5294 0.098 140); /* Lighter success-green */
+  --chart-5: oklch(0.6902 0.1404 27.325); /* Lighter error-red */
+  --sidebar: oklch(0.0431 0 0); /* #0B0B0B - neutral-darkest */
+  --sidebar-foreground: oklch(1 0 0); /* #FFFFFF */
+  --sidebar-primary: oklch(0.7294 0.0588 210.5); /* #6EB6EB - seagull */
+  --sidebar-primary-foreground: oklch(0.0431 0 0); /* #0B0B0B */
+  --sidebar-accent: oklch(0.1412 0 0); /* #232323 - neutral-darker */
+  --sidebar-accent-foreground: oklch(1 0 0); /* #FFFFFF */
+  --sidebar-border: oklch(0.3294 0 0); /* #545454 - neutral-dark */
+  --sidebar-ring: oklch(0.7294 0.0588 210.5); /* #6EB6EB - seagull */
+  --shadow-2xs: 0px 1px 2px hsl(0 0% 0% / 0.2);
+  --shadow-xs: 0px 1px 3px hsl(0 0% 0% / 0.25);
+  --shadow-sm: 0px 2px 4px hsl(0 0% 0% / 0.25);
+  --shadow: 0px 4px 6px hsl(0 0% 0% / 0.3);
+  --shadow-md: 0px 6px 8px hsl(0 0% 0% / 0.35);
+  --shadow-lg: 0px 8px 12px hsl(0 0% 0% / 0.4);
+  --shadow-xl: 0px 12px 16px hsl(0 0% 0% / 0.45);
+  --shadow-2xl: 0px 16px 24px hsl(0 0% 0% / 0.5);
+}
